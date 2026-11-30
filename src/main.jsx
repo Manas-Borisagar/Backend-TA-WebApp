@@ -29,7 +29,7 @@ function App() {
 
   return <div className="app" data-theme={theme}>
     <header className="topbar">
-      <a className="brand" href="#top" onClick={() => choose(1)}><span className="brand-mark">b.</span><span>backend<span className="brand-light">web</span><small>BACKEND WEB TECHNOLOGY · 2501CS402</small></span></a>
+      <a className="brand" href="#top" onClick={() => choose(1)}><span className="brand-mark">b.</span><span>backend<span className="brand-light">web</span><small>PREPARED BY MANAS BORISAGAR</small></span></a>
       <div className="topbar-right"><span className="course-label">Backend Web Technology · 2501CS402</span><button className="icon-button" onClick={setColorMode} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}>{theme === 'light' ? <Moon size={17}/> : <Sun size={17}/>}</button><button className="icon-button mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle lab menu">{menuOpen ? <X size={19}/> : <Menu size={19}/>}</button></div>
     </header>
     <div className="layout" id="top">
