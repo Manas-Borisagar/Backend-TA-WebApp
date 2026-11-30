@@ -1,1 +1,16 @@
-/node_modules
+# Dependencies
+node_modules
+
+# Production build output
+dist
+dist-ssr
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Environment variables & editor files
+.env
+.env.local
+.DS_Store
