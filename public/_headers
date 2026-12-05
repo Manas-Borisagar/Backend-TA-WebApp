@@ -7,6 +7,15 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
+/favicon*
+  Cache-Control: public, max-age=86400
+
+/apple-touch-icon.png
+  Cache-Control: public, max-age=86400
+
+/icon-*.png
+  Cache-Control: public, max-age=86400
+
 /googlecf6011e7cce5317e.html
   Cache-Control: public, max-age=3600
 
