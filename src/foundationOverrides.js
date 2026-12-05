@@ -75,4 +75,32 @@ export const foundationOverrides = {
       'filter() returns all matching students; find() returns only the first match or undefined. Try a condition such as mark >= 50.'
     ]
   }
+  ,9: {
+    title: 'Route handlers, parameters & queries',
+    group: 'Web servers',
+    level: 'Intermediate',
+    summary: 'Build Express endpoints that read route parameters, query strings, request methods, and pagination inputs.',
+    lesson: 'Express route parameters are part of the path, such as /student/:id. Query parameters follow a question mark and are read from req.query. Treat both as strings until you validate and convert them. Keep each route focused on one response and return a clear status for invalid input.',
+    why: 'These patterns are the foundation of searchable, filterable APIs and detail pages.',
+    code: "app.get('/student/:id', (req, res) => {\n  const id = Number(req.params.id);\n  if (!Number.isInteger(id)) return res.status(400).json({ error: 'Invalid id' });\n  res.json({ id });\n});\n\napp.get('/search', (req, res) => {\n  res.json({ name: req.query.name, city: req.query.city });\n});",
+    language: 'JavaScript · Express',
+    topic: 'Route params, query params, HTTP methods, pagination',
+    real: 'Route inputs let one API endpoint respond to many records and searches.',
+    teach: 'Compare the URL path with the query string. Parse numeric inputs, reject invalid ranges, and check the returned JSON for each route.',
+    exercises: ['Demonstrate GET, POST, PUT, PATCH, and DELETE routes.', 'Read one student id from a route parameter.', 'Read course name and semester from multiple route parameters.', 'Read name and city from query parameters.', 'Return odd numbers from 1 to n.', 'Return odd numbers between a start and end value.', 'Paginate a list using page and limit query values.', 'Filter products by category, price range, stock, and search text.']
+  },
+  12: {
+    title: 'JWT authentication demo',
+    group: 'Authentication',
+    level: 'Intermediate',
+    summary: 'Issue a signed token at login, send it as a Bearer token, and protect a profile route with middleware.',
+    lesson: 'A login route checks credentials and signs a short-lived token. The client sends that token in the Authorization header on later requests. Authentication middleware verifies the signature before the protected handler runs. A classroom demo can use sample credentials; real applications must hash passwords and keep signing secrets outside source control.',
+    why: 'Protected API routes need a reliable way to identify the caller before returning private data.',
+    code: "const token = jwt.sign({ username }, process.env.JWT_SECRET, { expiresIn: '1h' });\nres.json({ token });\n\n// Middleware verifies the Bearer token before /profile runs.",
+    language: 'JavaScript · Express · JWT',
+    topic: 'Login, token signing, Bearer headers, protected routes',
+    real: 'Tokens let clients authenticate API requests without sending a password each time.',
+    teach: 'Trace the request sequence: login, receive token, attach Authorization header, verify token, then return profile data.',
+    exercises: ['Log in with the lab demo credentials and return a signed token.', 'Protect the profile endpoint and test missing, invalid, and valid Bearer tokens.']
+  }
 };

@@ -1,0 +1,16 @@
+{
+  "name": "Backend Web Technology (2501CS402) — By Manas Borisagar",
+  "short_name": "Backend Web",
+  "description": "Complete 30-lab Backend Web Technology (2501CS402) course and one-shot guide for Darshan University students, prepared by Manas Borisagar.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f7f5",
+  "theme_color": "#242522",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

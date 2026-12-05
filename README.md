@@ -8,4 +8,4 @@ A React learning site for Backend Web Technology (2501CS402), prepared by Manas 
 2. From this folder run `npm install`.
 3. Run `npm run dev` and open the local URL printed in the terminal.
 
-The interface uses restrained entrance and hover motion, respects reduced-motion settings, and identifies the course and author. The left rail searches and filters the labs. Use the theme button for light/dark mode. Completion marks are saved in this browser. Each lab includes a teaching guide, exercise list, and a worked example. Full solution notes live in the sibling `bewt-solutions` folder.
+The interface uses restrained entrance and hover motion, respects reduced-motion settings, and identifies the course and author. The left rail searches and filters the labs. Use the theme button for light/dark mode. Completion marks are saved in this browser. Each lab includes a teaching guide, exercise list, worked example, and a step-by-step walkthrough. The walkthroughs bundle the lab README material with exercise hints, so the site can show them without a sibling folder at runtime. The source guides are in the sibling `bewt-solutions` folder.

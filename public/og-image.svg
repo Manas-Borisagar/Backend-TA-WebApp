@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f7f5"/>
+      <stop offset="100%" stop-color="#ecece6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="48" y="48" width="1104" height="534" rx="24" fill="#ffffff" stroke="#e2e2da" stroke-width="2"/>
+
+  <rect x="92" y="96" width="54" height="54" rx="14" fill="#242522"/>
+  <text x="119" y="133" text-anchor="middle" fill="#f7f7f5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="30">b.</text>
+  <text x="164" y="120" fill="#242522" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="24">backendweb</text>
+  <text x="164" y="144" fill="#686a61" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="600" font-size="13" letter-spacing="1.4">DARSHAN UNIVERSITY · 2501CS402 · BY MANAS BORISAGAR</text>
+
+  <rect x="92" y="186" width="236" height="34" rx="8" fill="#eeefeb"/>
+  <text x="210" y="208" text-anchor="middle" fill="#41433e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="13" letter-spacing="1">30 LABS · ONE-SHOT COURSE GUIDE</text>
+
+  <text x="92" y="278" fill="#242522" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="48" letter-spacing="-1.5">Backend Web Technology</text>
+  <text x="92" y="334" fill="#242522" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="700" font-size="42" letter-spacing="-1">Complete Course &amp; Lab Solutions</text>
+
+  <text x="92" y="392" fill="#5e6058" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="500" font-size="22">JavaScript · Node.js · Express · MongoDB · NestJS · Next.js · Prisma · Testing</text>
+
+  <rect x="92" y="454" width="1016" height="84" rx="14" fill="#1e201f"/>
+  <circle cx="122" cy="496" r="6" fill="#8dab8e"/>
+  <text x="142" y="502" fill="#e7e9e4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">https://bewt-ta.pages.dev</text>
+  <text x="1076" y="502" text-anchor="end" fill="#a8aba2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">Prepared by Manas Borisagar · DU</text>
+</svg>

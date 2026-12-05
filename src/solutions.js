@@ -83,11 +83,14 @@ export const solutions = {
     "Use an explicit route-to-filename map, read the selected file, and send its text. Handle read errors and unknown routes."
   ],
   "9": [
-    "Install mongoose with npm install mongoose in the project directory.",
-    "Connect with mongoose.connect(), define a Schema, create a Model, then demonstrate create(), find(), findById(), update, and delete.",
-    "In Compass, create a database named facultyDB and a collection named faculty; insert one sample document.",
-    "Create studentDB and students collection; add fields that match a student record and inspect the saved document.",
-    "Create productDB and products collection; add a product with name, price, and stock."
+    "Create one route per HTTP method and return a small JSON object that identifies the method. Send each request with a REST client and compare the response status and body.",
+    "Declare /student/:id, read req.params.id, convert it to a number, and return 400 when it is not a valid integer. Try /student/101 and /student/abc.",
+    "Declare /course/:code/:semester and read both values from req.params. Convert semester to a number and return both fields in JSON.",
+    "Read req.query.name and req.query.city from /search?name=Maanas&city=Rajkot. Remember that query values arrive as strings and may be absent.",
+    "Convert n to a positive integer, generate values from 1 through n, and keep only values whose remainder after division by 2 is 1. Try n=10 and n=1.",
+    "Parse start and end, reject non-integers or start greater than end, then filter the inclusive range for odd values.",
+    "Use a fixed sample array. Validate page and limit, calculate start=(page-1)*limit, and return slice(start,start+limit) with page metadata.",
+    "Read category from the path and minPrice, maxPrice, inStock, and search from req.query. Convert numeric/boolean values, then filter in stages and test a product that matches all conditions."
   ],
   "10": [
     "Write a middleware function with req, res, next; log a value and call next() before routes.",
@@ -101,115 +104,116 @@ export const solutions = {
     "Reuse the CRUD pattern for products; validate price/stock and never accept a client-supplied database id."
   ],
   "12": [
-    "Build Book, Member, and Loan models; add list/detail/create/update/delete endpoints; consume them from React with loading and error states."
+    "Read the submitted username and password, compare them with the lab demo credentials, and sign a token containing the username. Keep the signing secret in an environment variable; return only the token in the response.",
+    "Add middleware that reads the Authorization header, checks the Bearer prefix, verifies the token, and attaches the decoded user to the request. Test /profile with no header, a damaged token, and a valid token."
   ],
   "13": [
-    "Use one controller method per route and delegate logic to an injected service. Match HTTP verbs to actions.",
-    "Use one controller method per route and delegate logic to an injected service. Match HTTP verbs to actions.",
-    "Use one controller method per route and delegate logic to an injected service. Match HTTP verbs to actions."
+    "Generate or create a StudentsController, add @Controller('students'), then add a GET handler that returns a short greeting. Run the app and request /students to confirm the route is mounted.",
+    "Add separate GET, POST, PATCH, and DELETE handlers. Read ids with @Param(), request bodies with @Body(), convert and validate ids, and return the service result with the matching status code.",
+    "Create one controller per resource such as students, faculty, and products. Give each its own route prefix, then register all controllers in the app module and check that their paths do not collide."
   ],
   "14": [
-    "Use the matching Nest decorator; parse route strings with Number(), validate bounds, and calculate offset=(page-1)*pageSize.",
-    "Use the matching Nest decorator; parse route strings with Number(), validate bounds, and calculate offset=(page-1)*pageSize.",
-    "Use the matching Nest decorator; parse route strings with Number(), validate bounds, and calculate offset=(page-1)*pageSize.",
-    "Use the matching Nest decorator; parse route strings with Number(), validate bounds, and calculate offset=(page-1)*pageSize.",
-    "Use the matching Nest decorator; parse route strings with Number(), validate bounds, and calculate offset=(page-1)*pageSize.",
-    "Use the matching Nest decorator; parse route strings with Number(), validate bounds, and calculate offset=(page-1)*pageSize.",
-    "Use the matching Nest decorator; parse route strings with Number(), validate bounds, and calculate offset=(page-1)*pageSize.",
-    "Use the matching Nest decorator; parse route strings with Number(), validate bounds, and calculate offset=(page-1)*pageSize."
+    "Add an @All('methods') handler and inspect req.method. Return the method name so you can call the endpoint with GET, POST, PUT, PATCH, and DELETE and see each request reach the same route.",
+    "Use @HttpCode(202) above a POST handler, send a request, and inspect the response status. Compare it with Nest's default POST status to see why the decorator matters.",
+    "Add @Redirect('/home', 302) to a route and follow it in a browser. Use the response headers to confirm the Location and status.",
+    "Add @Header('Cache-Control', 'no-store') to a handler and inspect the response headers in a REST client or browser network panel.",
+    "Create a wildcard route after the specific routes, request two different matching paths, and verify both are handled by the wildcard. Keep a not-found fallback last.",
+    "Define a route such as @Get(':id'), receive the value with @Param('id'), convert it to a number, and return 400 for non-numeric input.",
+    "Read start and end from route params, validate that both are integers and start is not greater than end, then generate and filter the inclusive number range.",
+    "Read page and pageSize, require positive integers, cap pageSize, and calculate offset=(page-1)*pageSize. Check page 1 and 2 against the same sample list."
   ],
   "15": [
-    "Move methods into @Injectable() service; inject it in the controller constructor and register both in @Module metadata.",
-    "Move methods into @Injectable() service; inject it in the controller constructor and register both in @Module metadata.",
-    "Move methods into @Injectable() service; inject it in the controller constructor and register both in @Module metadata."
+    "Move the array and findAll/findOne/create/update/remove methods into an @Injectable() StudentService. Return a predictable not-found result when an id is absent.",
+    "Inject StudentService through the StudentController constructor. Keep the controller responsible for HTTP input/output and delegate each operation to the matching service method.",
+    "Create StudentModule with the controller and service in its metadata, then import StudentModule in AppModule. Start the app and call the student routes to check the provider is available."
   ],
   "16": [
-    "Start with an array and monotonically increasing id; implement find, push, update by index, and splice; explain data resets on restart.",
-    "Start with an array and monotonically increasing id; implement find, push, update by index, and splice; explain data resets on restart.",
-    "Start with an array and monotonically increasing id; implement find, push, update by index, and splice; explain data resets on restart."
+    "Generate the Student resource and inspect the controller, service, module, and DTO files. Implement a typed array and nextId in the service, then add list/detail/create/update/delete methods.",
+    "Wire GET, POST, PATCH, and DELETE routes to the service. Test create then list, read the new id, update it, delete it, and request it again to confirm not-found behavior.",
+    "Repeat the same service pattern for Faculty and Product, using a separate array and id counter per resource. Explain that this storage disappears when the process restarts."
   ],
   "17": [
-    "Define validated DTOs, database entity/repository, and service. Hash passwords, guard private routes, and use one-time reset tokens.",
-    "Define validated DTOs, database entity/repository, and service. Hash passwords, guard private routes, and use one-time reset tokens.",
-    "Define validated DTOs, database entity/repository, and service. Hash passwords, guard private routes, and use one-time reset tokens."
+    "Create the MySQL database and student table, configure the Nest TypeORM connection from environment variables, and define the Student entity. Implement list/detail/create/update/delete and test each route against a real row.",
+    "Validate registration input, hash the password before insert, and compare the hash at login. Sign a token only after successful verification and protect private routes with an auth guard.",
+    "Generate a random, short-lived reset token, store only its hash and expiry, and send the token through the reset flow. On use, verify expiry, update the password hash, and invalidate the token."
   ],
   "18": [
-    "Write arrange-act-assert tests; isolate the service, mock collaborators, and cover success plus a failure case."
+    "Write an arrange-act-assert test for one service method: create the test module or service, call the method, and assert the returned value. Add a second test for an unknown id or invalid input, mock database collaborators, then run the Jest command and inspect failures."
   ],
   "19": [
-    "Use create-next-app, inspect the generated files, then edit app/page.tsx. Keep shared UI in components/layout.",
-    "Use create-next-app, inspect the generated files, then edit app/page.tsx. Keep shared UI in components/layout.",
-    "Use create-next-app, inspect the generated files, then edit app/page.tsx. Keep shared UI in components/layout.",
-    "Use create-next-app, inspect the generated files, then edit app/page.tsx. Keep shared UI in components/layout."
+    "Run create-next-app with the lab project name, choose the App Router options, enter the new folder, and start the dev server. Confirm the starter page loads before editing it.",
+    "Inspect app/, public/, package.json, and next.config.ts. Identify which files define routes, shared markup, styles, assets, scripts, and framework configuration.",
+    "Replace the default export in app/page.tsx with a HomePage component that returns a main element and the required heading. Save and confirm the browser refreshes.",
+    "Trace a request to / through app/page.tsx and app/layout.tsx. Identify where global CSS is imported and how a file placed in public/ is addressed."
   ],
   "20": [
-    "Add app/about/page.tsx and app/contact/page.tsx; put shared navigation in app/layout.tsx and use next/link.",
-    "Add app/about/page.tsx and app/contact/page.tsx; put shared navigation in app/layout.tsx and use next/link.",
-    "Add app/about/page.tsx and app/contact/page.tsx; put shared navigation in app/layout.tsx and use next/link.",
-    "Add app/about/page.tsx and app/contact/page.tsx; put shared navigation in app/layout.tsx and use next/link."
+    "Create app/about/page.tsx and app/contact/page.tsx; export one page component from each. Visit /, /about, and /contact directly to verify the folder-to-URL mapping.",
+    "Put the shared html/body shell and navigation in app/layout.tsx. Keep page-specific content in page.tsx files so all three routes use the same layout.",
+    "Add the Bootstrap stylesheet using the method supported by the project, then build a responsive navbar and content grid. Check the console and a narrow viewport for CSS or layout problems.",
+    "Use next/link for links between the three local routes. Click each link and use the back button to verify navigation works without hard-coded file paths."
   ],
   "21": [
-    "Use CSS Modules for component rules, global CSS for reset/tokens, and test narrow screens and keyboard focus.",
-    "Use CSS Modules for component rules, global CSS for reset/tokens, and test narrow screens and keyboard focus.",
-    "Use CSS Modules for component rules, global CSS for reset/tokens, and test narrow screens and keyboard focus."
+    "Put shared reset and color variables in globals.css, then import the file from the root layout. Move page-specific rules into page.module.css and use the generated class names on elements.",
+    "Select one static template, identify its header/content/footer regions, and convert each region to JSX. Replace repeated content with data-driven components and translate class names into valid JSX attributes.",
+    "Convert the remaining two templates using reusable components where their structure repeats. Add responsive rules, then check at desktop and mobile widths and tab through links and buttons."
   ],
   "22": [
-    "Use (groupName) folders for non-URL grouping and [id] for dynamic segments; compute page offset as (page-1)*10.",
-    "Use (groupName) folders for non-URL grouping and [id] for dynamic segments; compute page offset as (page-1)*10.",
-    "Use (groupName) folders for non-URL grouping and [id] for dynamic segments; compute page offset as (page-1)*10.",
-    "Use (groupName) folders for non-URL grouping and [id] for dynamic segments; compute page offset as (page-1)*10.",
-    "Use (groupName) folders for non-URL grouping and [id] for dynamic segments; compute page offset as (page-1)*10."
+    "Place login pages in app/(auth) and admin pages in app/(admin). Parenthesized names organize code but do not appear in the URL; add a page.tsx in each route group and verify the public paths.",
+    "Create separate layouts inside the auth, admin, and client route groups. Add a page under each group and compare which layout wraps each page.",
+    "Create app/students/[id]/page.tsx. Read the id from params according to the installed Next.js version, then show a matching record or a not-found state.",
+    "Read start/end from the dynamic route, validate integers and range order, and generate only the values requested. Try a valid range and reversed bounds.",
+    "Use a ten-record sample array, parse the page number, calculate start=(page-1)*10, and render that slice with previous/next links and a clear empty final page."
   ],
   "23": [
-    "Place route.ts beside the API route and export GET/POST/PATCH/DELETE. For intercepting routes, follow the installed Next version convention.",
-    "Place route.ts beside the API route and export GET/POST/PATCH/DELETE. For intercepting routes, follow the installed Next version convention.",
-    "Place route.ts beside the API route and export GET/POST/PATCH/DELETE. For intercepting routes, follow the installed Next version convention."
+    "Create the photos list and dynamic detail page, then add the intercepting route in the correct parallel/intercepting folder. Open a photo from the list to see the modal, then load the detail URL directly to confirm the full page appears.",
+    "Add app/api/hello/route.ts and export GET and POST functions. Return Response.json() from each; send a POST body and inspect the JSON and status.",
+    "Keep sample students in one module, implement GET/POST on /api/students and GET/PUT/DELETE on /api/students/[id], and validate the id. Test create, list, update, detail, and delete in that order."
   ],
   "24": [
-    "Apply redirects only as a navigation aid; also verify authorization at the protected server action or database query.",
-    "Apply redirects only as a navigation aid; also verify authorization at the protected server action or database query.",
-    "Apply redirects only as a navigation aid; also verify authorization at the protected server action or database query.",
-    "Apply redirects only as a navigation aid; also verify authorization at the protected server action or database query."
+    "When /items has no pageNo, clone the URL, set pageNo=0, and redirect. When it is already present, continue without redirecting to avoid a loop.",
+    "Check for the token on dashboard requests and redirect missing-token requests to /login. Also check authentication inside the data operation that returns protected content.",
+    "For the lab's expired-token case, issue a replacement cookie with an expiry and httpOnly flag. Test valid, expired, and missing tokens and confirm only the intended case refreshes.",
+    "Add the requested images, redirects, and headers options in next.config.ts. Restart the dev server after config changes and inspect the redirect target and response headers."
   ],
   "25": [
-    "Check response.ok, handle loading/empty/error states, use stable keys, and encode ids in request URLs.",
-    "Check response.ok, handle loading/empty/error states, use stable keys, and encode ids in request URLs.",
-    "Check response.ok, handle loading/empty/error states, use stable keys, and encode ids in request URLs.",
-    "Check response.ok, handle loading/empty/error states, use stable keys, and encode ids in request URLs.",
-    "Check response.ok, handle loading/empty/error states, use stable keys, and encode ids in request URLs."
+    "Add a server-side function that fetches the resource collection, checks response.ok, and returns parsed JSON. Render a loading/error state and a helpful empty state before mapping records.",
+    "Fetch one record using its id from the route, encode the id in the URL, and show a not-found result when the API returns no record.",
+    "Build a list page with stable keys and links to each dynamic detail path. Click a row, then use browser back to confirm the list remains usable.",
+    "Add separate resource choices for the three API types in this practical. Keep the base URL and response mapping explicit so a failure in one API is easy to locate.",
+    "Repeat the same list/detail pattern for each supported resource. Use fallback data only when configured, and show which source supplied the displayed result."
   ],
   "26": [
-    "Connect only from server modules, parameterize queries, select needed fields, and filter related tasks by user id.",
-    "Connect only from server modules, parameterize queries, select needed fields, and filter related tasks by user id.",
-    "Connect only from server modules, parameterize queries, select needed fields, and filter related tasks by user id.",
-    "Connect only from server modules, parameterize queries, select needed fields, and filter related tasks by user id.",
-    "Connect only from server modules, parameterize queries, select needed fields, and filter related tasks by user id."
+    "Create the MySQL schema and credentials, put connection settings in a server-only environment file, then implement the /api/mysql route. Query with placeholders and return a small result set.",
+    "Create the PostgreSQL client using server-side environment values and implement /api/postgres. Return a consistent JSON shape and report a useful error when the connection is unavailable.",
+    "Connect to MongoDB from a server module, select a database and collection, and implement /api/mongodb. Confirm credentials never appear in a client component or browser bundle.",
+    "Build getAll, getByID, and search functions for students. Parameterize the id/search values, handle missing rows, and test an existing id, an unknown id, and an empty search.",
+    "Use the schema's user-task relationship to fetch tasks for a user id. Verify a user sees only their records and select only fields the page needs."
   ],
   "27": [
-    "Define User and Task relation in schema.prisma, migrate/generate, then use findMany/findUnique with where/select.",
-    "Define User and Task relation in schema.prisma, migrate/generate, then use findMany/findUnique with where/select.",
-    "Define User and Task relation in schema.prisma, migrate/generate, then use findMany/findUnique with where/select."
+    "Run Prisma init, set DATABASE_URL in .env, define the User and Task models plus their relation, then push/migrate and generate the client. Check that the generated types reflect your schema.",
+    "Try findMany, findUnique, create, update, and delete using a disposable record. Inspect the where clause and returned data after each operation.",
+    "Write list/detail/search/task-by-user functions with where and select clauses. Test missing ids and search terms, and confirm task results are scoped to the requested user."
   ],
   "28": [
-    "Put \"use server\" at module/function scope, read FormData, validate on server, authorize, mutate, and return safe feedback.",
-    "Put \"use server\" at module/function scope, read FormData, validate on server, authorize, mutate, and return safe feedback.",
-    "Put \"use server\" at module/function scope, read FormData, validate on server, authorize, mutate, and return safe feedback.",
-    "Put \"use server\" at module/function scope, read FormData, validate on server, authorize, mutate, and return safe feedback."
+    "Define an async function with the use server directive, connect it to a form action, and log the submitted FormData on the server. Submit once and inspect the server terminal rather than the browser console.",
+    "Read each expected field with formData.get(), convert values deliberately, and return or render a safe result. Try a missing field to see what FormData returns.",
+    "Move the server function to app/actions.ts and import it into the form. Keep the directive at the top of the module and avoid passing database clients to the browser.",
+    "Validate required fields and format before writing. Return field-specific feedback for invalid input, then test one invalid submission and one valid submission."
   ],
   "29": [
-    "Put \"use client\" on the smallest interactive component; implement click state with hooks. Delete via an authorized server mutation.",
-    "Put \"use client\" on the smallest interactive component; implement click state with hooks. Delete via an authorized server mutation.",
-    "Put \"use client\" on the smallest interactive component; implement click state with hooks. Delete via an authorized server mutation.",
-    "Put \"use client\" on the smallest interactive component; implement click state with hooks. Delete via an authorized server mutation."
+    "Add use client at the top of the smallest component that needs state, create a count with useState, and update it from a button click. Keep static page content server-rendered.",
+    "Build calculator inputs as controlled state, convert text to numbers, and calculate only when both inputs are valid. Try zero and invalid input as well as ordinary numbers.",
+    "Represent the snake and food as coordinates in state, update position on a timer or key press, and detect wall/body collisions. Start with a small grid before adding score and restart behavior.",
+    "Create a server-side delete handler that checks the caller's authorization, deletes by id, and returns a clear status. From the UI, show confirmation, handle failure, and refresh the list only after success."
   ],
   "30": [
-    "Validate before writes, use Prisma create/update, then test logic with unit tests and user journeys with Playwright.",
-    "Validate before writes, use Prisma create/update, then test logic with unit tests and user journeys with Playwright.",
-    "Validate before writes, use Prisma create/update, then test logic with unit tests and user journeys with Playwright.",
-    "Validate before writes, use Prisma create/update, then test logic with unit tests and user journeys with Playwright.",
-    "Validate before writes, use Prisma create/update, then test logic with unit tests and user journeys with Playwright.",
-    "Validate before writes, use Prisma create/update, then test logic with unit tests and user journeys with Playwright.",
-    "Validate before writes, use Prisma create/update, then test logic with unit tests and user journeys with Playwright.",
-    "Validate before writes, use Prisma create/update, then test logic with unit tests and user journeys with Playwright."
+    "Validate the registration fields on the server, check for an existing account, hash the password, and create the user with Prisma. Return safe feedback without exposing the password or hash.",
+    "Read the task fields, trim and validate them, associate the new task with the authenticated user's id, and call prisma.task.create. Check the saved task appears only for that user.",
+    "Require the current password, verify it against the stored hash, validate the new password, hash it, and update the user. Test both a wrong current password and a successful change.",
+    "Load the task by id and owner, validate editable fields, and call prisma.task.update with only allowed fields. Confirm another user's task cannot be changed.",
+    "Extract a pure helper, arrange sample input, call it, and assert the output with Vitest. Add a boundary or invalid-input case so the test covers behavior beyond the happy path.",
+    "Configure Jest for the project, isolate the unit under test, mock external dependencies, and assert one success and one failure case. Keep the test database separate from real data.",
+    "Write a Playwright test that opens the app, follows the real user flow, submits valid data, and checks the resulting page. Add an invalid submission assertion and use stable accessible selectors.",
+    "Create a registration test report that records pass/fail results, a short description, and a timestamp. Run the suite and verify the report updates when a test fails."
   ]
 };
